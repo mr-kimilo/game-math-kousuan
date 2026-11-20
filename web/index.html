@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>口算小达人 · 网页版</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== 设置页 ===== -->
+<section id="screen-setup" class="screen">
+  <h1 class="title">🧮 口算小达人</h1>
+  <p class="subtitle">限时心算挑战</p>
+
+  <div class="panel">
+    <h2>运算类型 <small>可多选</small></h2>
+    <div class="chips" id="ops">
+      <button class="chip" data-op="ADD">＋ 加法</button>
+      <button class="chip" data-op="SUB">− 减法</button>
+      <button class="chip" data-op="MUL">× 乘法</button>
+      <button class="chip" data-op="DIV">÷ 除法</button>
+    </div>
+
+    <h2>计算范围</h2>
+    <div class="chips" id="ranges">
+      <button class="chip" data-range="10">10 以内</button>
+      <button class="chip" data-range="20">20 以内</button>
+      <button class="chip" data-range="50">50 以内</button>
+      <button class="chip" data-range="100">100 以内</button>
+    </div>
+
+    <h2>题目数量</h2>
+    <div class="chips" id="counts">
+      <button class="chip" data-count="10">10 题</button>
+      <button class="chip" data-count="20">20 题</button>
+      <button class="chip" data-count="30">30 题</button>
+      <button class="chip" data-count="50">50 题</button>
+    </div>
+
+    <h2>每题限时</h2>
+    <div class="chips" id="seconds">
+      <button class="chip" data-sec="5">5 秒</button>
+      <button class="chip" data-sec="10">10 秒</button>
+      <button class="chip" data-sec="15">15 秒</button>
+      <button class="chip" data-sec="20">20 秒</button>
+      <button class="chip" data-sec="30">30 秒</button>
+    </div>
+
+    <label class="voice-toggle">
+      <input type="checkbox" id="voice-on" checked>
+      <span>🔊 语音朗读题目</span>
+    </label>
+
+    <button class="primary" id="btn-start">开始挑战</button>
+    <button class="ghost" id="btn-records">📜 历史成绩</button>
+  </div>
+</section>
+
+<!-- ===== 游戏页 ===== -->
+<section id="screen-play" class="screen" hidden>
+  <div class="play-head">
+    <span id="play-progress">第 1/10 题</span>
+    <span id="play-streak">🔥 连对 0</span>
+  </div>
+
+  <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+
+  <div class="question" id="question">8 ＋ 3 =</div>
+  <div class="answer" id="answer">?</div>
+  <div class="feedback" id="feedback"></div>
+
+  <div class="keypad" id="keypad">
+    <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+    <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+    <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+    <button data-key="del" class="key-fn">⌫</button>
+    <button data-key="0">0</button>
+    <button data-key="ok" class="key-ok">✓</button>
+  </div>
+</section>
+
+<!-- ===== 结算页 ===== -->
+<section id="screen-result" class="screen" hidden>
+  <h1 class="title" id="result-emoji">🎉</h1>
+  <h1 class="title-sm">挑战结束</h1>
+  <div class="panel">
+    <div class="stat-grid">
+      <div class="stat"><b class="ok" id="r-correct">0</b><span>答对</span></div>
+      <div class="stat"><b class="bad" id="r-wrong">0</b><span>答错</span></div>
+      <div class="stat"><b class="warn" id="r-timeout">0</b><span>超时</span></div>
+      <div class="stat"><b id="r-accuracy">0%</b><span>正确率</span></div>
+      <div class="stat"><b id="r-total-time">0s</b><span>总用时</span></div>
+      <div class="stat"><b id="r-avg">0s</b><span>平均每题</span></div>
+      <div class="stat"><b id="r-streak">0</b><span>最长连对</span></div>
+    </div>
+    <button class="primary" id="btn-again">再来一局</button>
+    <button class="ghost" id="btn-home">返回设置</button>
+  </div>
+</section>
+
+<!-- ===== 历史成绩（弹层） ===== -->
+<div id="records-mask" class="mask" hidden>
+  <div class="records-panel">
+    <h2>📜 历史成绩 <small>最近 50 次</small></h2>
+    <div id="records-list" class="records-list"></div>
+    <button class="ghost" id="btn-records-close">关闭</button>
+  </div>
+</div>
+
+<a id="back-lobby" class="back-lobby" href="#" title="返回游戏大厅" aria-label="返回游戏大厅">🏠</a>
+<script>
+  (() => {
+    const h = location.hostname;
+    const isLocal = h === 'localhost' || h === '127.0.0.1';
+    const root = h.split('.').slice(-2).join('.');
+    document.getElementById('back-lobby').href = isLocal
+      ? 'http://localhost:5200/'
+      : `${location.protocol}//game.${root}/`;
+  })();
+</script>
+<script src="app.js"></script>
+</body>
+</html>
