@@ -64,6 +64,13 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 
 `local.properties` 中的 `sdk.dir` 需指向本机 Android SDK 路径。APK 输出目录：`app/build/outputs/apk/debug/`。
 
+## 网页版
+
+`web/` 是同一套玩法的纯前端版本（手机浏览器自适应，语音朗读走浏览器 SpeechSynthesis）。
+
+- 本地起服务：`python -m http.server 5205 --directory web`，访问 http://localhost:5205/
+- 线上：https://game.szfm.top/math-kousuan/ （由 `tank-world/deploy/tunnel` 里的 nginx 容器托管，路由见 `tank-world/game-routes.md`）
+
 ## 技术栈
 
 Kotlin + Jetpack Compose（Material 3），minSdk 24 / targetSdk 35，无第三方运行时依赖。
